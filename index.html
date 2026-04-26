@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Most Wanted Games — Website Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Mono:wght@300;400;500&amp;family=Syne:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C842;
+    --gold-dim: #B8922A;
+    --red: #E53935;
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #181818;
+    --bg4: #222222;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0EDE6;
+    --muted: #888880;
+    --mono: 'DM Mono', monospace;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'Syne', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 3rem;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,200,66,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,200,66,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 7rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.3);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+  .hero-pitch {
+    max-width: 580px;
+    font-size: 1.1rem;
+    color: #aaa;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 400;
+  }
+  .hero-pitch strong { color: var(--text); font-weight: 700; }
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .hero-stat-num {
+    font-family: var(--display);
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--gold);
+    color: #0A0A0A;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: #ffd84a; transform: translateY(-2px); }
+  .hero-cta-arrow { font-size: 1.1rem; transition: transform 0.2s; }
+  .hero-cta:hover .hero-cta-arrow { transform: translateX(4px); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* LABEL */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  /* PROBLEM SECTION */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .problem-card {
+    padding: 2.5rem;
+    background: var(--bg2);
+    position: relative;
+  }
+  .problem-card.right { background: var(--bg3); }
+  .problem-card-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    display: inline-block;
+    border-radius: 2px;
+  }
+  .problem-card.right .problem-card-label {
+    color: var(--gold);
+    border-color: rgba(245,200,66,0.3);
+  }
+  .problem-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  .problem-list { list-style: none; }
+  .problem-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: #999;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .problem-list li:last-child { border-bottom: none; }
+  .li-icon-bad { color: var(--red); font-size: 0.8rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .li-icon-good { color: #4CAF50; font-size: 0.8rem; flex-shrink: 0; margin-top: 0.15rem; }
+  .problem-card.right .problem-list li { color: var(--text); }
+
+  /* TECH STACK */
+  .stack-section h2 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .stack-card {
+    background: var(--bg2);
+    padding: 1.75rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stack-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .stack-card:hover::before { transform: scaleX(1); }
+  .stack-card:hover { background: var(--bg3); }
+  .stack-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+  .stack-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+  .stack-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .stack-cost {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #4CAF50;
+    margin-top: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* PRICING */
+  .pricing-section h2 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .pricing-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: var(--bg3);
+  }
+  .featured-badge {
+    position: absolute; top: 0; right: 0;
+    background: var(--gold);
+    color: #0A0A0A;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0 4px 0 4px;
+  }
+  .pricing-tier {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .pricing-card.featured .pricing-tier { color: var(--gold); }
+  .pricing-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .pricing-price {
+    margin-bottom: 0.25rem;
+  }
+  .pricing-amount {
+    font-family: var(--display);
+    font-size: 3.5rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .pricing-card.featured .pricing-amount { color: var(--gold); }
+  .pricing-currency {
+    font-size: 1.2rem;
+    vertical-align: super;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .pricing-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .pricing-retainer {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .pricing-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+  .pricing-features { list-style: none; flex: 1; }
+  .pricing-features li {
+    font-size: 0.82rem;
+    color: #aaa;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .check { color: #4CAF50; font-size: 0.75rem; flex-shrink: 0; margin-top: 0.2rem; }
+  .pricing-cta {
+    display: block;
+    text-align: center;
+    margin-top: 1.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .pricing-cta:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .pricing-card.featured .pricing-cta {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0A0A0A;
+  }
+  .pricing-card.featured .pricing-cta:hover { background: #ffd84a; }
+
+  /* DELIVERABLES */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    margin-top: 3rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .deliverable-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .deliverable-card:hover { background: var(--bg3); }
+  .deliverable-icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(245,200,66,0.25);
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    border-radius: 2px;
+  }
+  .deliverable-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .deliverable-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    padding: 0 0 2.5rem 2.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--gold);
+  }
+  .timeline-week {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-task {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+  .timeline-detail {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+  .why-text h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+  .why-text h2 span { color: var(--gold); }
+  .why-text p {
+    color: #999;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+  .why-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .why-num-card {
+    background: var(--bg2);
+    padding: 1.75rem;
+  }
+  .why-big-num {
+    font-family: var(--display);
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .why-num-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* CTA FOOTER */
+  .cta-footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 6rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-footer::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,200,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,200,66,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .cta-footer-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-footer h2 {
+    font-family: var(--display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: 0.03em;
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+  }
+  .cta-footer h2 span { color: var(--gold); }
+  .cta-footer p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold);
+    color: #0A0A0A;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: default;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #ffd84a; transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-meta {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* SECTION HEADINGS */
+  .section-h2 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.65;
+  }
+
+  /* FADE IN ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLL PROGRESS */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--gold);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    background: var(--bg2);
+    margin: 3rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .quote-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
+  }
+  .quote-attr {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* REVIEWS STRIP */
+  .reviews-strip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 3rem 0;
+  }
+  .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 0.1em; }
+  .review-count {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .review-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .review-divider {
+    width: 1px; height: 40px;
+    background: var(--border);
+  }
+  .review-quote {
+    flex: 1;
+    font-size: 0.85rem;
+    color: #aaa;
+    font-style: italic;
+    line-height: 1.55;
+    min-width: 200px;
+  }
+
+  /* GRAIN / NOISE OVERLAY (HERO) */
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 220px 220px;
+    animation: grainShift 1.4s steps(6) infinite;
+  }
+  @keyframes grainShift {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-8%, 4%); }
+    40%  { transform: translate(6%, -3%); }
+    60%  { transform: translate(-4%, -6%); }
+    80%  { transform: translate(7%, 5%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* PRICING CARD ENHANCED HOVER */
+  .pricing-card {
+    will-change: transform, box-shadow, border-color;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .pricing-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(245, 200, 66, 0.45);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.7), 0 0 0 1px rgba(245,200,66,0.15);
+  }
+  .pricing-card.featured:hover {
+    transform: translateY(-12px);
+    border-color: var(--gold);
+    box-shadow:
+      0 24px 60px -22px rgba(245,200,66,0.35),
+      0 0 0 1px rgba(245,200,66,0.55),
+      0 0 28px rgba(245,200,66,0.25);
+  }
+
+  /* SECTION HEADING ANIMATED GOLD UNDERLINE */
+  .section-h2 {
+    display: inline-block;
+    position: relative;
+    cursor: default;
+  }
+  .section-h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 0%;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.45s ease;
+  }
+  .section-h2:hover::after { width: 60%; }
+
+  /* BACK TO TOP BUTTON */
+  .back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #0A0A0A;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px -8px rgba(245,200,66,0.6), 0 0 0 1px rgba(245,200,66,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background 0.2s;
+    z-index: 150;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .back-to-top:hover { background: #ffd84a; transform: translateY(-3px); }
+
+  /* FAQ */
+  .faq-section h2 { display: inline-block; }
+  .faq-list {
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 1.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    transition: transform 0.3s ease, border-color 0.2s;
+  }
+  .faq-item.open .faq-toggle {
+    transform: rotate(45deg);
+    border-color: var(--gold);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    transition: max-height 0.4s ease, padding 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  .faq-item.open .faq-a {
+    max-height: 240px;
+    padding: 0 0 1.4rem 0;
+    opacity: 1;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.25rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-bar span.dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+  .trust-bar strong { color: var(--text); font-weight: 600; letter-spacing: 0.16em; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4.5rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .pricing-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .pricing-card { padding: 2.25rem 1.75rem; }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 4.5rem; }
+    .hero-stats { gap: 1.75rem 2rem; margin-bottom: 2.5rem; }
+    .hero-stat-num { font-size: 2.4rem; }
+    .trust-bar {
+      padding: 1.75rem 1.5rem;
+      font-size: 0.62rem;
+      gap: 0.85rem;
+      letter-spacing: 0.12em;
+    }
+    .back-to-top { right: 1rem; bottom: 1rem; width: 38px; height: 38px; }
+    .faq-q { font-size: 0.92rem; padding: 1.15rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+  <div class="nav-logo">MWG Proposal</div>
+  <ul class="nav-links">
+    <li><a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#problem">Problem</a></li>
+    <li><a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#solution">Solution</a></li>
+    <li><a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#pricing">Pricing</a></li>
+    <li><a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#timeline">Timeline</a></li>
+    <li><a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-tag" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">Website Proposal · 2026</div>
+    <h1 style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">MOST<br><span>WANTED</span><br>GAMES</h1>
+    <div class="hero-sub" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">Premium Website Redesign</div>
+    <p class="hero-pitch" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">
+      Your shop has <strong>919 Google reviews</strong> and people genuinely love you.
+      Your website should look like it <strong>deserves that reputation.</strong>
+    </p>
+    <div class="hero-stats" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">
+      <div>
+        <div class="hero-stat-num count-up" data-target="919" data-suffix="">0</div>
+        <div class="hero-stat-label">Google Reviews</div>
+      </div>
+      <div>
+        <div class="hero-stat-num count-up" data-target="7" data-prefix="₹" data-suffix="K">₹0K</div>
+        <div class="hero-stat-label">Starting Price</div>
+      </div>
+      <div>
+        <div class="hero-stat-num count-up" data-target="0" data-suffix="₹">0₹</div>
+        <div class="hero-stat-label">Running Cost</div>
+      </div>
+      <div>
+        <div class="hero-stat-num count-up" data-target="4.8" data-decimals="1" data-suffix="★">0★</div>
+        <div class="hero-stat-label">Avg. Rating</div>
+      </div>
+    </div>
+    <a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#pricing" class="hero-cta" style="opacity: 1; transform: translateY(0px); transition: opacity 0.6s, transform 0.6s;">View Pricing <span class="hero-cta-arrow">→</span></a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROBLEM / OPPORTUNITY -->
+<section id="problem">
+  <div class="section-label">01 / The Gap</div>
+  <h2 class="section-h2 fade-in">Your store is<br>world-class.</h2>
+  <p class="section-sub fade-in">Your website isn't. That disconnect costs you customers every day. Here's what we're fixing.</p>
+
+  <div class="reviews-strip fade-in">
+    <div>
+      <div class="stars">★★★★★</div>
+      <div class="review-count">919</div>
+      <div class="review-label">Google Reviews</div>
+    </div>
+    <div class="review-divider"></div>
+    <div class="review-quote">
+      "Best gaming shop in Vadodara. Huge collection, fair prices, amazing repair service. Been coming here for 5 years."
+      <br><span style="color: var(--muted); font-size: 0.75rem; font-style: normal;">— Actual Google Review</span>
+    </div>
+    <div class="review-divider"></div>
+    <div style="font-size: 0.8rem; color: var(--muted); line-height: 1.6;">
+      <strong style="color: var(--text);">People trust you.</strong><br>
+      But your website doesn't<br>reflect that trust.
+    </div>
+  </div>
+
+  <div class="problem-grid fade-in">
+    <div class="problem-card">
+      <div class="problem-card-label">Current State</div>
+      <h3>What your site looks like now</h3>
+      <ul class="problem-list">
+        <li><span class="li-icon-bad">✕</span>Generic WooCommerce theme, no personality</li>
+        <li><span class="li-icon-bad">✕</span>919 reviews buried or invisible on site</li>
+        <li><span class="li-icon-bad">✕</span>No dedicated Repair or Trade-in pages</li>
+        <li><span class="li-icon-bad">✕</span>No WhatsApp button — customers can't reach you fast</li>
+        <li><span class="li-icon-bad">✕</span>Store hours and Maps hidden in the footer</li>
+        <li><span class="li-icon-bad">✕</span>Inconsistent product photos, no gaming feel</li>
+        <li><span class="li-icon-bad">✕</span>No promotional banners or deal highlights</li>
+        <li><span class="li-icon-bad">✕</span>Looks the same as 1000 other WooCommerce sites</li>
+      </ul>
+    </div>
+    <div class="problem-card right">
+      <div class="problem-card-label">After Redesign</div>
+      <h3>What your site will be</h3>
+      <ul class="problem-list">
+        <li><span class="li-icon-good">✓</span>Cinematic dark gaming theme — looks like PS5's UI</li>
+        <li><span class="li-icon-good">✓</span>919 reviews visible above the fold, every page</li>
+        <li><span class="li-icon-good">✓</span>Dedicated Repair + Trade-in service pages</li>
+        <li><span class="li-icon-good">✓</span>Floating WhatsApp button on every page</li>
+        <li><span class="li-icon-good">✓</span>Store hours, phone, and Maps in hero &amp; footer</li>
+        <li><span class="li-icon-good">✓</span>Consistent, styled product imagery</li>
+        <li><span class="li-icon-good">✓</span>Promo banners owner can update themselves</li>
+        <li><span class="li-icon-good">✓</span>A site that matches your reputation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SOLUTION / TECH STACK -->
+<section id="solution">
+  <div class="section-label">02 / The Approach</div>
+  <h2 class="section-h2 fade-in">Smart rebuild,<br>not a ground-up redo.</h2>
+  <p class="section-sub fade-in">You already have WooCommerce with products, orders, and history. We keep all of that and replace only what's hurting you — the theme and presentation layer.</p>
+
+  <div class="quote-block fade-in">
+    <div class="quote-text">"Replace the WooCommerce theme with a premium dark gaming theme like Flatsome or Woodmart, then layer in custom design, 3D elements, and cinematic scroll animations on top."</div>
+    <div class="quote-attr">Strategy — Maximum impact, Minimum disruption</div>
+  </div>
+
+  <div class="section-label" style="margin-top: 3rem;">Tech Stack</div>
+  <div class="stack-grid fade-in">
+    <div class="stack-card">
+      <div class="stack-num">01</div>
+      <div class="stack-name">Next.js 15 + React Three Fiber</div>
+      <div class="stack-desc">3D interactive elements, blazing fast pages, SEO-ready from day one.</div>
+      <div class="stack-cost">Free · Open Source</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">02</div>
+      <div class="stack-name">GSAP + Lenis</div>
+      <div class="stack-desc">Cinematic scroll animations. Smooth physics-based inertia scrolling.</div>
+      <div class="stack-cost">Free · Open Source</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">03</div>
+      <div class="stack-name">Supabase</div>
+      <div class="stack-desc">Free PostgreSQL database for inventory, orders, and customer data.</div>
+      <div class="stack-cost">Free tier · 500MB included</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">04</div>
+      <div class="stack-name">Vercel Hosting</div>
+      <div class="stack-desc">Runs 24/7. No server to maintain. No computer to keep on. Auto-deploys.</div>
+      <div class="stack-cost">Free tier · Global CDN</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">05</div>
+      <div class="stack-name">Cloudflare</div>
+      <div class="stack-desc">Free DDoS protection, SSL, CDN. Site loads fast everywhere in India.</div>
+      <div class="stack-cost">Free · Enterprise security</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">06</div>
+      <div class="stack-name">Sanity CMS</div>
+      <div class="stack-desc">Owner manages products, promos, and content themselves. No developer needed for updates.</div>
+      <div class="stack-cost">Free tier · 3 users included</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">07</div>
+      <div class="stack-name">Stripe / UPI QR</div>
+      <div class="stack-desc">Indian UPI QR for instant payments. Stripe for card + EMI options.</div>
+      <div class="stack-cost">UPI QR free · Stripe 2% fee</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-num">08</div>
+      <div class="stack-name">AI Build Tools</div>
+      <div class="stack-desc">Claude + Cursor AI for development. v0 by Vercel for rapid prototyping. Midjourney for visuals.</div>
+      <div class="stack-cost">Build fast · Ship quality</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHAT YOU GET -->
+<section>
+  <div class="section-label">03 / Deliverables</div>
+  <h2 class="section-h2 fade-in">What every package includes</h2>
+  <p class="section-sub fade-in">No matter which tier you choose, these are the non-negotiables that make your site actually work.</p>
+
+  <div class="deliverables-grid fade-in">
+    <div class="deliverable-card">
+      <div class="deliverable-icon">◈</div>
+      <div class="deliverable-title">Cinematic Hero Section</div>
+      <div class="deliverable-desc">Dark gaming aesthetic with your branding, review count above the fold, store info front and center.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">★</div>
+      <div class="deliverable-title">919 Reviews Visible</div>
+      <div class="deliverable-desc">Google review count, star rating, and testimonials prominently displayed — your biggest trust signal.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">🔧</div>
+      <div class="deliverable-title">Repair Service Page</div>
+      <div class="deliverable-desc">Dedicated page for console repairs — price list, turnaround time, WhatsApp booking.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">⇄</div>
+      <div class="deliverable-title">Trade-In Page</div>
+      <div class="deliverable-desc">Clear trade-in flow with accepted consoles, estimated values, and contact CTA.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">💬</div>
+      <div class="deliverable-title">Floating WhatsApp</div>
+      <div class="deliverable-desc">One-tap button on every page. Customers reach you instantly — no friction.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">📍</div>
+      <div class="deliverable-title">Store Info Footer</div>
+      <div class="deliverable-desc">Hours, phone, address, Google Maps embed — everything a customer needs to find you.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">🔒</div>
+      <div class="deliverable-title">SSL + Security</div>
+      <div class="deliverable-desc">HTTPS by default, Cloudflare protection, DDoS shield — all free, all automatic.</div>
+    </div>
+    <div class="deliverable-card">
+      <div class="deliverable-icon">📱</div>
+      <div class="deliverable-title">Mobile-First</div>
+      <div class="deliverable-desc">Most of your customers browse on phones. Every page is built for mobile first, desktop second.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">04 / Investment</div>
+  <h2 class="section-h2 fade-in">Three tiers.<br>Zero hidden costs.</h2>
+  <p class="section-sub fade-in">One-time setup fee + a monthly retainer that covers hosting management, updates, and keeping everything live. Your running infrastructure cost is near zero.</p>
+
+  <div class="pricing-grid fade-in">
+
+    <!-- TIER 1 -->
+    <div class="pricing-card">
+      <div class="pricing-tier">Tier 01</div>
+      <div class="pricing-name">Functional<br>Starter</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">₹</span>
+        <span class="pricing-amount">7,000</span>
+      </div>
+      <div class="pricing-label">One-time setup</div>
+      <div class="pricing-retainer">+ ₹800 / month retainer</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span>Premium dark gaming WooCommerce theme</li>
+        <li><span class="check">✓</span>Cinematic hero with reviews above fold</li>
+        <li><span class="check">✓</span>Repair + Trade-in pages</li>
+        <li><span class="check">✓</span>Floating WhatsApp button</li>
+        <li><span class="check">✓</span>Store hours + Google Maps footer</li>
+        <li><span class="check">✓</span>UPI QR payment + manual order approval</li>
+        <li><span class="check">✓</span>SSL + Cloudflare security</li>
+        <li><span class="check">✓</span>Mobile responsive</li>
+      </ul>
+      <a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#contact" class="pricing-cta">Get Started →</a>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-tier">Tier 02</div>
+      <div class="pricing-name">Professional<br>Store</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">₹</span>
+        <span class="pricing-amount">10,000</span>
+      </div>
+      <div class="pricing-label">One-time setup</div>
+      <div class="pricing-retainer">+ ₹1,500 / month retainer</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span>Everything in Starter</li>
+        <li><span class="check">✓</span>Enhanced custom design system</li>
+        <li><span class="check">✓</span>Full shopping cart + checkout</li>
+        <li><span class="check">✓</span>WhatsApp auto-messages on order</li>
+        <li><span class="check">✓</span>Custom domain setup (e.g. mostwantedgames.in)</li>
+        <li><span class="check">✓</span>Basic SEO optimization</li>
+        <li><span class="check">✓</span>Product category pages (PS5, Xbox, Retro...)</li>
+        <li><span class="check">✓</span>1 round of revisions included</li>
+      </ul>
+      <a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#contact" class="pricing-cta">Get Started →</a>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="pricing-card">
+      <div class="pricing-tier">Tier 03</div>
+      <div class="pricing-name">Premium<br>Flagship</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">₹</span>
+        <span class="pricing-amount">15,000</span>
+      </div>
+      <div class="pricing-label">One-time setup</div>
+      <div class="pricing-retainer">+ ₹2,500 / month retainer</div>
+      <hr class="pricing-divider">
+      <ul class="pricing-features">
+        <li><span class="check">✓</span>Everything in Professional</li>
+        <li><span class="check">✓</span>3D hero section + scroll animations</li>
+        <li><span class="check">✓</span>Sanity CMS — owner manages products</li>
+        <li><span class="check">✓</span>Customer accounts + order history</li>
+        <li><span class="check">✓</span>Promo banners + flash sale system</li>
+        <li><span class="check">✓</span>Google Analytics + sales dashboard</li>
+        <li><span class="check">✓</span>Inventory management system</li>
+        <li><span class="check">✓</span>2 rounds of revisions + priority support</li>
+      </ul>
+      <a href="https://deck-enhanced-1.preview.emergentagent.com/most-wanted-games-pitch.html#contact" class="pricing-cta">Get Started →</a>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg2); border: 1px solid rgba(245,200,66,0.2); border-radius: 4px; font-size: 0.82rem; color: var(--muted); line-height: 1.65;" class="fade-in">
+    <strong style="color: var(--gold);">Why near-zero running cost?</strong> — We use free tiers of Vercel (hosting), Supabase (database), Cloudflare (security), and Sanity CMS. Your site runs 24/7 without you or us keeping any computer on. The monthly retainer covers maintenance, updates, and making sure nothing breaks — not infrastructure bills we're passing on to you.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="section-label">FAQ / Questions</div>
+  <h2 class="section-h2 fade-in">Frequently<br>asked.</h2>
+  <p class="section-sub fade-in">Quick answers to the things every owner wants to know before signing on.</p>
+
+  <div class="faq-list fade-in">
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>Do I need to know anything technical to manage the site?</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-a"><p>No. We set it up so you can update products and promos yourself from a simple dashboard.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>What happens if something breaks?</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-a"><p>That's what the monthly retainer covers. You call or WhatsApp us and we fix it — usually same day.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>Can I upgrade my plan later?</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-a"><p>Yes. You only pay the difference in setup cost, and the retainer adjusts to the new tier.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>Do you host the website or do I?</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-a"><p>We set everything up on free platforms (Vercel, Supabase, Cloudflare) under your own accounts. You own everything.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span>How do customers pay on the site?</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-a"><p>UPI QR on all tiers. Stripe card payments on Tier 2 and 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-label">05 / Timeline</div>
+  <h2 class="section-h2 fade-in">Live in 2–3 weeks.</h2>
+  <p class="section-sub fade-in">Fast because we're building on top of what you have, not starting over. Here's the exact sequence.</p>
+
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-week">Week 1 · Days 1–3</div>
+      <div class="timeline-task">Audit + Theme Installation</div>
+      <div class="timeline-detail">Review existing WooCommerce setup. Install premium gaming theme. Set up Cloudflare, SSL, Vercel (if needed). Lock in brand colors and fonts with you.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Week 1 · Days 4–7</div>
+      <div class="timeline-task">Hero + Core Pages</div>
+      <div class="timeline-detail">Build cinematic hero section. Create Repair and Trade-in pages. Add floating WhatsApp button. Wire up review count display.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Week 2 · Days 8–11</div>
+      <div class="timeline-task">Shop + Products</div>
+      <div class="timeline-detail">Style product category pages (PS5, Xbox, PC, Retro). Set up cart and checkout. Integrate UPI QR or Stripe. Configure WhatsApp order notifications.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Week 2 · Days 12–14</div>
+      <div class="timeline-task">Content + SEO</div>
+      <div class="timeline-detail">Optimize product images. Write meta titles/descriptions. Set up Google Analytics. Add store hours, address, and Maps to footer.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Week 3 · Final</div>
+      <div class="timeline-task">Review + Go Live</div>
+      <div class="timeline-detail">You test everything on a staging URL. We fix your feedback. Point your domain. Flip the switch. Site goes live.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHY US -->
+<section>
+  <div class="section-label">06 / Why This Works</div>
+  <div class="why-grid fade-in">
+    <div class="why-text">
+      <h2>Built for <span>gaming</span> stores that take themselves seriously.</h2>
+      <p>Most web agencies will hand you a template and call it a day. We know what gaming storefronts need — product credibility, fast navigation, social proof front and center, and a checkout that doesn't feel like buying insurance.</p>
+      <p>The tech stack we're using in 2026 — Next.js 15, React Three Fiber, GSAP — is what the best gaming brands in the world use. You get the same quality, at a price that makes sense for a local store in Vadodara.</p>
+      <p>And because your running cost is near zero, the retainer is genuinely just us making sure everything stays perfect — not a subscription to keep your own website on.</p>
+    </div>
+    <div class="why-numbers">
+      <div class="why-num-card">
+        <div class="why-big-num">919</div>
+        <div class="why-num-label">Existing reviews proving you're already trusted</div>
+      </div>
+      <div class="why-num-card">
+        <div class="why-big-num">0₹</div>
+        <div class="why-num-label">Infrastructure cost after setup</div>
+      </div>
+      <div class="why-num-card">
+        <div class="why-big-num">3wk</div>
+        <div class="why-num-label">Delivery timeline from day one</div>
+      </div>
+      <div class="why-num-card">
+        <div class="why-big-num">24/7</div>
+        <div class="why-num-label">Uptime with zero maintenance from you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<hr class="divider">
+
+<!-- TRUST BAR -->
+<div class="trust-bar fade-in" aria-label="Built with">
+  <span>Built with <strong>React</strong></span>
+  <span class="dot"></span>
+  <span>Hosted on <strong>Vercel</strong></span>
+  <span class="dot"></span>
+  <span>Secured by <strong>Cloudflare</strong></span>
+  <span class="dot"></span>
+  <span>Powered by <strong>Supabase</strong></span>
+</div>
+
+<!-- CTA -->
+<div class="cta-footer" id="contact">
+  <div class="cta-footer-inner">
+    <p style="font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;">Ready to proceed?</p>
+    <h2>Your store<br>deserves a<br><span>site to match.</span></h2>
+    <p>919 reviews. A reputation built over years. Let's build you a website that finally lives up to it — in 3 weeks, at a price that makes sense.</p>
+    <div class="cta-contact-cards" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.25rem 2rem;text-align:left;min-width:220px;">
+        <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;">WhatsApp / Call</div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--text);letter-spacing:0.04em;">+91 63534 39893</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.25rem 2rem;text-align:left;min-width:220px;">
+        <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;">Email</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--text);">dhwijbhatt23@gmail.com</div>
+      </div>
+    </div>
+    <div class="cta-buttons">
+      <button type="button" class="btn-primary" data-testid="whatsapp-cta-disabled">
+        WhatsApp to Get Started →
+      </button>
+      <button type="button" class="btn-secondary" data-testid="email-cta-disabled">
+        Send an Email
+      </button>
+    </div>
+    <div class="footer-meta">
+      Prepared for Most Wanted Games, Vadodara · 2026 · Confidential Proposal
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+
+<script>
+  // Scroll progress
+  const progress = document.getElementById('scrollProgress');
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    progress.style.width = (scrolled / total * 100) + '%';
+    if (scrolled > 200) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Smooth scroll for any in-page anchor (defensive — html already has scroll-behavior: smooth)
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // Fade in on scroll
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  faders.forEach(el => observer.observe(el));
+
+  // COUNT-UP ANIMATION
+  const formatNumber = (val, decimals) => {
+    if (decimals > 0) return val.toFixed(decimals);
+    return Math.floor(val).toString();
+  };
+  const animateCount = (el) => {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    const step = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = prefix + formatNumber(current, decimals) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + formatNumber(target, decimals) + suffix;
+    };
+    requestAnimationFrame(step);
+  };
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        countObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      // Close siblings for cleaner UX
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // Hero elements animate on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero-inner > *').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 200 + i * 100);
+    });
+  });
+</script>
+
+
+</body></html>
